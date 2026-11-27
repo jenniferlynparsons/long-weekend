@@ -1,6 +1,6 @@
-# PTO Calculator
+# Long Weekend
 
-A PTO optimizer that places your vacation days around US holidays and weekends to get the most time off, while respecting the days you can't miss and how you like your time off spread across the year.
+A PTO planner that places your vacation days around US holidays and weekends to get the most time off, while respecting the days you can't miss and how you like your time off spread across the year.
 
 It's a single HTML file. There's no build step, no server and no account. Your settings stay in your own browser.
 

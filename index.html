@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="A PTO optimizer that bridges US holidays and weekends, with blackout dates, reserve days and rules for how you like your time off spread across the year.">
-<title>PTO Bridge Planner</title>
+<title>Long Weekend</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -209,8 +209,8 @@ h1 s{text-decoration:none;background:repeating-linear-gradient(135deg,var(--blk-
 <div class="wrap">
   <header class="top">
     <div class="top-bar">
-      <div class="eyebrow">PTO Bridge Planner · US federal holidays</div>
-      <a class="repo-link" href="https://github.com/jenniferlynparsons/pto-calculator" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
+      <div class="eyebrow">Long Weekend · a PTO planner</div>
+      <a class="repo-link" href="https://github.com/jenniferlynparsons/long-weekend" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
     </div>
     <h1>Stretch your PTO around holidays, and around the days you <s>can't miss</s>.</h1>
     <p class="lede">Set your PTO balance and vacation style, then mark blackout days on the calendar. The plan recalculates as you go, bridges holidays and weekends for the most days off, and never touches a blackout.</p>
@@ -697,6 +697,7 @@ const now = new Date();
 const todayKey = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 const thisYear = now.getFullYear();
 const YEARS = [thisYear, thisYear + 1, thisYear + 2];
+// Storage key predates the Long Weekend name; kept so saved settings carry over.
 const STORE = 'ptoBridgePlanner.v1';
 
 let state = { pto: 15, reserve: 0, year: thisYear + 1, style: 'balanced', weekend: [0, 6], disabled: ['dayafter', 'xmaseve', 'nye'], manualMonths: [0, 11], noStretch: false, yearEnd: false, prefDay: 'none', shortOnlyMonths: [5, 6, 7], skipPast: true, marks: {}, mode: 'prebooked' };
@@ -978,7 +979,7 @@ $('saveIcs').onclick = () => {
     return ['BEGIN:VEVENT', `UID:pto-${state.year}-${n}-${ymd(d.s)}@pto-bridge-planner`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${ymd(d.s)}`, `DTEND;VALUE=DATE:${ymd(utc(d.e.getUTCFullYear(), d.e.getUTCMonth(), d.e.getUTCDate() + 1))}`, `SUMMARY:Time off (${b.len} days)`, `DESCRIPTION:PTO: ${d.take.join('\\, ')}`, 'TRANSP:OPAQUE', 'END:VEVENT'].join('\r\n');
   });
   for (const d of days) if (d.inYear && d.part) ev.push(['BEGIN:VEVENT', `UID:pto-part-${ymd(d.dt)}@pto-bridge-planner`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${ymd(d.dt)}`, `DTEND;VALUE=DATE:${ymd(utc(d.dt.getUTCFullYear(), d.dt.getUTCMonth(), d.dt.getUTCDate() + 1))}`, `SUMMARY:${d.part === 0.5 ? 'Half' : 'Quarter'} day PTO`, 'TRANSP:TRANSPARENT', 'END:VEVENT'].join('\r\n'));
-  download(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PTO Bridge Planner//EN', ...ev, 'END:VCALENDAR'].join('\r\n'), `pto-plan-${state.year}.ics`, 'text/calendar');
+  download(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Long Weekend//EN', ...ev, 'END:VCALENDAR'].join('\r\n'), `pto-plan-${state.year}.ics`, 'text/calendar');
 };
 
 renderHolidayList();
